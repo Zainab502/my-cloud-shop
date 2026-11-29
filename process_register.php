@@ -1,93 +1,29 @@
 <?php
+<?php
+require 'auth.php';
+require 'db.php';
+require_valid_post('register.php');
 
-// Simple database connection
+$name     = trim(post_value('name'));
+$email    = strtolower(trim(post_value('email')));
+$password = post_value('password');
 
-$serverName = getenv('server_Name');
+if ($name === '' || strlen($name) > 100) redirect('register.php', 'Please enter your name (up to 100 characters).');
+if (strlen($email) > 254 || !filter_var($email, FILTER_VALIDATE_EMAIL)) redirect('register.php', 'Please enter a valid email address.');
+// 72 is the most that the bcrypt hashing method reads
+if (strlen($password) < 8 || strlen($password) > 72) redirect('register.php', 'Your password must be 8 to 72 characters.');
 
-$connectionOptions = array(
-    "Database" => getenv('myDatabase'),
-    "Uid"      => getenv('myUsername'),
-    "PWD"      => getenv('Password'),
-    "Encrypt" => true,
-    "TrustServerCertificate" => 1
-);
+$problem = 'Sorry, we could not create your account. Please try again later.';
+$conn = db_connect();
+if (!$conn) redirect('register.php', $problem);
 
-// Process form submission
-if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+$check = db_query($conn, 'SELECT 1 FROM shopusers WHERE email = ?', [$email]);
+if ($check === false) redirect('register.php', $problem);
+if (sqlsrv_fetch_array($check)) redirect('register.php', 'That email is already registered. Try logging in.');
 
-    $name = $_POST['name'];
-    $email = $_POST['email'];
-    $password = $_POST['password'];
+$stmt = db_query($conn, 'INSERT INTO shopusers (name, email, password) VALUES (?, ?, ?)',
+    [$name, $email, password_hash($password, PASSWORD_BCRYPT)]);
+if ($stmt === false) redirect('register.php', $problem);
 
-    // Basic validation
-    if (!empty($name) && !empty($email) && !empty($password)) {
+redirect('success.php');
 
-        // Connect to database
-        
-        $conn = sqlsrv_connect($serverName, $connectionOptions);
-
-        if ($conn) {
-
-            // Hash password
-            $hashed_password = password_hash($password, PASSWORD_DEFAULT);
-
-            // Insert into database
-            $sql = "INSERT INTO shopusers (name, email, password) VALUES (?, ?, ?)";
-            $params = array($name, $email, $hashed_password);
-
-            $stmt = sqlsrv_query($conn, $sql, $params);
-
-            if ($stmt) {
-
-                // Redirect to success page
-                header("Location: success.php");
-                exit();
-
-            } else {
-
-                // Get detailed database error
-                $errors = sqlsrv_errors();
-                $error_message = "Database error: ";
-
-                if ($errors != null) {
-                    foreach ($errors as $error) {
-                        $error_message .= $error['message'] . " ";
-                    }
-                }
-
-                header("Location: register.php?error=" . urlencode($error_message));
-                exit();
-            }
-
-            sqlsrv_free_stmt($stmt);
-            sqlsrv_close($conn);
-
-        } else {
-
-            $connection_errors = sqlsrv_errors();
-            $conn_error_message = "Database connection failed: ";
-
-            if ($connection_errors != null) {
-                foreach ($connection_errors as $error) {
-                    $conn_error_message .= $error['message'] . " ";
-                }
-            }
-
-            header("Location: register.php?error=" . urlencode($conn_error_message));
-            exit();
-        }
-
-    } else {
-
-        header("Location: register.php?error=Please+fill+all+fields");
-        exit();
-    }
-
-} else {
-
-    // Prevent direct access
-    header("Location: register.php");
-    exit();
-}
-
-?>
