@@ -1,4 +1,4 @@
-?php
+<?php
 require 'partials.php';
 $error = take_error();
 page_start('Register');
