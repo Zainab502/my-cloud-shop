@@ -1,4 +1,6 @@
 <?php
+require_once 'auth.php';
+
 // Change the shop name here
 const SHOP_NAME = 'Zainab the label';
 
@@ -19,7 +21,12 @@ function page_start(string $title): void { ?>
     <nav>
         <a href="index.php">Home</a>
         <a href="shop.php">Shop</a>
-        <a href="register.php">Register</a>
+        <?php if (isset($_SESSION['user'])): ?>
+            <a href="account.php">My account</a>
+        <?php else: ?>
+            <a href="login.php">Log in</a>
+            <a href="register.php">Register</a>
+        <?php endif; ?>
     </nav>
 </header>
 <main>
