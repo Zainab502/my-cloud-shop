@@ -24,8 +24,11 @@ function csrf_field(): string {
 }
 
 function redirect(string $page, ?string $error = null): never {
-    if ($error !== null) $_SESSION['error'] = $error;
-    header("Location: $page");
+    if ($error !== null) {
+        $_SESSION['error'] = $error;
+    }
+
+    header('Location: /' . ltrim($page, '/'), true, 303);
     exit();
 }
 
