@@ -19,7 +19,7 @@ $stmt = db_query($conn, 'SELECT COUNT(*) AS n FROM login_attempts WHERE email = 
 if ($stmt === false) redirect('login.php', $problem);
 if (sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)['n'] >= 5) redirect('login.php', 'Too many attempts. Please wait 15 minutes.');
 
-$stmt = db_query($conn, 'SELECT name, email, password FROM shopusers WHERE email = ?', [$email]);
+$stmt = db_query($conn, 'SELECT id, name, email, password FROM shopusers WHERE email = ?', [$email]);
 if ($stmt === false) redirect('login.php', $problem);
 
 $user = null;
@@ -35,5 +35,9 @@ if (!$user) {
 db_query($conn, 'DELETE FROM login_attempts WHERE email = ?', [$email]);
 session_regenerate_id(true);               // stops session fixation
 unset($_SESSION['csrf']);
-$_SESSION['user'] = ['name' => $user['name'], 'email' => $user['email']];
+$_SESSION['user'] = [
+    'id' => (int)$user['id'],
+    'name' => $user['name'],
+    'email' => $user['email']
+];
 redirect('account.php');
