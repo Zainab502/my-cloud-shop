@@ -78,7 +78,7 @@ function product_card(array $p): void {
                     : 'In stock') ?>
         </p>
 
-        <form action="add_to_cart.php" method="POST">
+        <form action="/add_to_cart.php" method="POST">
             <?= csrf_field() ?>
 
             <input
