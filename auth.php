@@ -1,4 +1,3 @@
-
 <?php
 // Start session before any page output.
 $isLocal = in_array(
