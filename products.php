@@ -1,4 +1,3 @@
-
 <?php
 // Retrieve products from the Azure SQL database.
 require_once 'db.php';
@@ -91,6 +90,10 @@ function product_card(array $p): void {
                 <?= $p['stock'] === 0 ? 'disabled' : '' ?>>
                 Add to Cart
             </button>
+       <form action="/add_to_wishlist.php" method="POST">
+          <?= csrf_field() ?>
+           <input type="hidden" name="product_id" value="<?= (int)$p['id'] ?>">
+            <button type="submit">♡ Add to Wishlist</button>
         </form>
 
     </article>
