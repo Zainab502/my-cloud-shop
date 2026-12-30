@@ -114,9 +114,10 @@ page_start('Your Shopping Cart');
     </div>
 
     <h2>
-        Total: &pound;<?= number_format($total, 2) ?>
-    </h2>
-    <a href="checkout.php" class="button">
+    Total: &pound;<?= number_format($total, 2) ?>
+</h2>
+
+<a href="checkout.php" class="button">
     Proceed to checkout
 </a>
 
