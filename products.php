@@ -106,3 +106,4 @@ function product_card(array $p): void {
 </article>
 
 <?php
+}
