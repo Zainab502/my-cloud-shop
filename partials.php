@@ -26,6 +26,7 @@ function page_start(string $title): void { ?>
         <?php endif; ?>
         <?php if (isset($_SESSION['user'])): ?>
             <a href="account.php">My account</a>
+            <a href="account.php">My Orders</a>
         <?php else: ?>
             <a href="login.php">Log in</a>
             <a href="register.php">Register</a>
