@@ -30,6 +30,7 @@ function page_start(string $title): void { ?>
         <?php else: ?>
             <a href="login.php">Log in</a>
             <a href="register.php">Register</a>
+            <a href="wishlist.php">My Wishlist</a>
         <?php endif; ?>
     </nav>
 </header>
