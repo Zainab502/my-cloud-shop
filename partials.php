@@ -18,21 +18,25 @@ function page_start(string $title): void { ?>
 <body>
 <header class="site-header">
     <a class="logo" href="index.php"><?= SHOP_NAME ?></a>
-    <nav>
-        <a href="index.php">Home</a>
-        <a href="shop.php">Shop</a>
-        <?php if (isset($_SESSION['user']['id'])): ?>
-    <a href="cart.php">Cart</a>
-        <?php endif; ?>
-        <?php if (isset($_SESSION['user'])): ?>
-            <a href="account.php">My account</a>
-            <a href="orders.php">My Orders</a>
-        <?php else: ?>
-            <a href="login.php">Log in</a>
-            <a href="register.php">Register</a>
-            <a href="wishlist.php">My Wishlist</a>
-        <?php endif; ?>
-    </nav>
+   
+<nav>
+    <a href="index.php">Home</a>
+    <a href="shop.php">Shop</a>
+
+    <?php if (isset($_SESSION['user']['id'])): ?>
+
+        <a href="account.php">My account</a>
+        <a href="orders.php">My Orders</a>
+        <a href="wishlist.php">My Wishlist</a>
+
+    <?php else: ?>
+
+        <a href="login.php">Log in</a>
+        <a href="register.php">Register</a>
+
+    <?php endif; ?>
+</nav>
+
 </header>
 <main>
 <?php }
