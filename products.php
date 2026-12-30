@@ -77,26 +77,32 @@ function product_card(array $p): void {
                     : 'In stock') ?>
         </p>
 
-        <form action="/add_to_cart.php" method="POST">
-            <?= csrf_field() ?>
+        
+<form action="/add_to_cart.php" method="POST">
+    <?= csrf_field() ?>
 
-            <input
-                type="hidden"
-                name="product_id"
-                value="<?= (int)$p['id'] ?>">
+    <input
+        type="hidden"
+        name="product_id"
+        value="<?= (int)$p['id'] ?>">
 
-            <button
-                type="submit"
-                <?= $p['stock'] === 0 ? 'disabled' : '' ?>>
-                Add to Cart
-            </button>
-       <form action="/add_to_wishlist.php" method="POST">
-          <?= csrf_field() ?>
-           <input type="hidden" name="product_id" value="<?= (int)$p['id'] ?>">
-            <button type="submit">♡ Add to Wishlist</button>
-        </form>
+    <button
+        type="submit"
+        <?= $p['stock'] === 0 ? 'disabled' : '' ?>>
+        Add to Cart
+    </button>
+</form>
 
-    </article>
+<form action="/add_to_wishlist.php" method="POST">
+    <?= csrf_field() ?>
 
-    <?php
-}
+    <input
+        type="hidden"
+        name="product_id"
+        value="<?= (int)$p['id'] ?>">
+
+    <button type="submit">♡ Add to Wishlist</button>
+</form>
+</article>
+
+<?php
