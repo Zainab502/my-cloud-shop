@@ -21,6 +21,9 @@ function page_start(string $title): void { ?>
     <nav>
         <a href="index.php">Home</a>
         <a href="shop.php">Shop</a>
+        <?php if (isset($_SESSION['user']['id'])): ?>
+    <a href="cart.php">Cart</a>
+        <?php endif; ?>
         <?php if (isset($_SESSION['user'])): ?>
             <a href="account.php">My account</a>
         <?php else: ?>
